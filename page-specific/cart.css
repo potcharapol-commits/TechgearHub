@@ -1,0 +1,275 @@
+/* --- Global Cart Page Layout --- */
+.container-cart {
+    max-width: 1100px;
+    /* Reduced max-width for tighter feel */
+    margin: 30px auto;
+    /* Slightly increased margin */
+    padding: 0 15px;
+}
+
+.container-cart h2 {
+    font-size: 1.6em;
+    /* Slightly smaller heading */
+    font-weight: 600;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--medium-gray);
+    padding-bottom: 10px;
+}
+
+.cart-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    /* Reduced gap */
+}
+
+.cart-items {
+    flex: 2.5;
+    min-width: 350px;
+    /* Ensured min-width for flexibility */
+}
+
+.cart-summary {
+    flex: 1;
+    min-width: 250px;
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    /* Reduced padding */
+    box-shadow: var(--box-shadow);
+    height: fit-content;
+    position: sticky;
+    /* Keep summary visible while scrolling long lists */
+    top: 100px;
+    /* Adjust based on your header height */
+}
+
+/* --- Cart Table --- */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    /* Slightly stronger shadow */
+    overflow: hidden;
+}
+
+.cart-table thead {
+    background: var(--light-gray);
+}
+
+.cart-table th {
+    padding: 12px 18px;
+    /* Reduced padding for smaller height */
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.8em;
+    /* Smaller font size for a less clunky look */
+    text-transform: uppercase;
+}
+
+.cart-table td {
+    padding: 15px 18px;
+    /* Reduced padding */
+    border-bottom: 1px solid var(--medium-gray);
+    vertical-align: middle;
+    font-size: 0.9em;
+    /* Smaller font size for table cells */
+}
+
+.cart-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cart-product-info {
+    display: flex;
+    align-items: center;
+}
+
+.cart-product-info img {
+    width: 60px;
+    /* Reduced image size */
+    height: 60px;
+    /* Reduced image size */
+    object-fit: contain;
+    margin-right: 12px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+/* ... ในส่วน .cart-product-info p ... */
+
+.cart-product-info p {
+    margin: 0;
+    font-weight: 400;
+    /* (แก้ไข) ลดความหนาของตัวอักษรลง */
+    line-height: 1.3;
+    font-size: 0.9em;
+    /* (ใหม่) ลดขนาดฟอนต์ลงเล็กน้อย */
+}
+
+.cart-table .quantity-input {
+    width: 60px;
+    /* Reduced input width */
+    padding: 6px;
+    /* Reduced padding */
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+.cart-table .price {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1em;
+    /* Adjusted price font size */
+}
+
+.cart-table .remove-btn {
+    color: #dc3545;
+    font-size: 1em;
+    /* Slightly smaller icon */
+    text-decoration: none;
+    transition: color 0.2s;
+    /* Only transition color */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    /* Removed: transform: scale(1.2); */
+}
+
+.cart-table .remove-btn:hover {
+    color: #a71d2a;
+}
+
+/* Checkbox Styling */
+.cart-checkbox {
+    width: 18px;
+    /* Slightly smaller checkbox */
+    height: 18px;
+    cursor: pointer;
+}
+
+.cart-table th.checkbox-cell,
+.cart-table td.checkbox-cell {
+    width: 5%;
+    text-align: center;
+    padding-left: 15px;
+    /* Adjusted padding */
+    padding-right: 10px;
+}
+
+/* --- Cart Summary --- */
+.cart-summary h3 {
+    font-size: 1.3em;
+    /* Slightly smaller heading */
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--medium-gray);
+    /* Thinner border */
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    /* Reduced margin */
+    font-size: 0.95em;
+    /* Smaller font size */
+}
+
+.summary-row span:last-child {
+    font-weight: 600;
+}
+
+.cart-summary hr {
+    border: 0;
+    border-top: 1px solid var(--medium-gray);
+    margin: 15px 0;
+    /* Reduced margin */
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2em;
+    /* Slightly smaller total font size */
+    font-weight: 700;
+    /* Bolder for impact */
+    color: var(--primary-color);
+}
+
+/* Checkout Button */
+.checkout-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    /* Reduced padding */
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    /* Slightly smaller border radius */
+    font-size: 1.1em;
+    /* Slightly smaller font size */
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.checkout-button:hover {
+    background: #218838;
+}
+
+.checkout-button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+/* Empty Cart Message */
+.empty-cart-message {
+    background: #fff;
+    padding: 40px;
+    /* Reduced padding */
+    text-align: center;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    display: none;
+}
+
+.empty-cart-message h3 {
+    font-size: 1.4em;
+    /* Smaller font size */
+    color: #555;
+}
+
+.empty-cart-message p {
+    font-size: 1em;
+    /* Smaller font size */
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.empty-cart-message .btn-shop {
+    display: inline-block;
+    padding: 10px 20px;
+    /* Smaller padding */
+    background: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.empty-cart-message .btn-shop:hover {
+    background: #0056b3;
+}

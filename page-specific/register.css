@@ -1,0 +1,49 @@
+/* (หมายเหตุ: ไฟล์ register.php ของคุณไม่ได้เรียก style.css ดังนั้นสไตล์ header/footer จึงไม่เหมือนหน้าอื่น) */
+/* (คุณควรเพิ่ม <link rel="stylesheet" href="style.css"> ใน <head> ของ register.php) */
+
+.register-container {
+    max-width: 500px;
+    background: #fff;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.register-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #007bff;
+}
+
+.register-container label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.register-container input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    /* (เพิ่ม) */
+}
+
+.register-container button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    background: #007bff;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.register-container button:hover {
+    background: #0056b3;
+}

@@ -1,0 +1,229 @@
+/*
+ * สไตล์สำหรับหน้า Account.php
+ * (จะทับค่าบางส่วนจาก style.css)
+ */
+
+/* 1. ปรับ Sidebar ของหน้า Account */
+.sidebar {
+    width: 250px;
+    /* (ปรับขนาดตามความเหมาะสม) */
+    padding: 20px;
+    align-self: flex-start;
+    /* (กัน Sidebar ยืดตาม Content) */
+}
+
+.sidebar h3 {
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    display: block;
+    /* (สำคัญ: ทำให้คลิกได้เต็มแถบ) */
+    padding: 12px 15px;
+    margin-bottom: 5px;
+    /* (เพิ่มระยะห่าง) */
+    white-space: normal;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* 2. สไตล์สำหรับเมนูที่ถูกเลือก (active) */
+.sidebar ul li a.active,
+.sidebar ul li a:hover {
+    color: var(--primary-color);
+    background: #f0f6ff;
+    padding-left: 20px;
+}
+
+/* 3. สไตล์ส่วนแสดงผลสินค้าแนะนำ (ใช้ร่วมกับ home.css) */
+.recommended-products-container {
+    border-top: 1px solid var(--medium-gray);
+    margin-top: 30px;
+    padding-top: 20px;
+}
+
+.recommended-products-container h2 {
+    font-size: 1.4em;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    /* (ปรับขนาดให้เล็ก/พอดี) */
+    gap: 15px;
+}
+
+.product-item {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    background: #fff;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.product-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.product-item .product-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-item .product-name {
+    font-size: 0.9em;
+    margin: 5px 0;
+    line-height: 1.4;
+    height: 2.8em;
+    /* 2 บรรทัด */
+    overflow: hidden;
+    flex-grow: 1;
+}
+
+.product-item .price {
+    font-size: 1.05em;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-top: 10px;
+}
+
+/*
+ * (เพิ่มต่อท้ายไฟล์ page-specific/account.css)
+ * สไตล์สำหรับหน้า Edit Profile (edit_profile.php)
+ */
+
+.profile-form {
+    max-width: 700px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 1em;
+    box-sizing: border-box;
+    /* (สำคัญมาก) */
+}
+
+.form-group input:disabled {
+    background-color: #eee;
+    color: #777;
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    min-width: 200px;
+    /* (สำหรับ Responsive) */
+}
+
+.form-divider {
+    border: 0;
+    border-top: 1px solid var(--medium-gray);
+    margin: 25px 0;
+}
+
+.form-actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-primary-action {
+    /* (สไตล์นี้อยู่ใน account.php แล้ว แต่ใส่ซ้ำเผื่อ) */
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.btn-primary-action:hover {
+    background: #0056b3;
+}
+
+.btn-secondary-action {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #6c757d;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary-action:hover {
+    background: #5a6268;
+}
+
+/* (สไตล์สำหรับกล่องข้อความ) */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}

@@ -1,0 +1,235 @@
+.container-product {
+    max-width: 1300px;
+    margin: 25px auto;
+    padding: 0 15px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.product-left {
+    flex: 2;
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: var(--box-shadow);
+}
+
+.product-right {
+    flex: 1;
+}
+
+.main-product-img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border: 1px solid var(--medium-gray);
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.thumbnail-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.thumbnail-row img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    cursor: pointer;
+    border: 2px solid var(--medium-gray);
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.thumbnail-row img:hover,
+.thumbnail-row img.active-thumb {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+/* Sticky Box */
+.sticky-box {
+    position: sticky;
+    top: 25px;
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: var(--box-shadow);
+}
+
+.sticky-box h1 {
+    font-size: 1.6em;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.sticky-box .price {
+    font-size: 2em;
+    font-weight: 600;
+    color: #d9534f;
+    margin-bottom: 20px;
+}
+
+.sticky-box .stock-info {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.sticky-box .stock-info.out-of-stock {
+    color: #d9534f;
+}
+
+.sticky-box .product-meta a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.sticky-box .product-meta a:hover {
+    text-decoration: underline;
+}
+
+/* Action Buttons */
+.add-cart {
+    display: flex;
+    gap: 10px;
+}
+
+.quantity-input {
+    width: 80px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.btn-add-cart {
+    flex-grow: 1;
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-add-cart:hover {
+    background: #0056b3;
+}
+
+.btn-buy {
+    margin-top: 10px;
+    background: #28a745;
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s ease;
+}
+
+.btn-buy:hover {
+    background: #218838;
+}
+
+.buy-now-form {
+    margin: 0;
+}
+
+.btn-add-cart:disabled,
+.btn-buy:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+/* Tabs */
+.description-tabs {
+    margin-top: 30px;
+}
+
+.tab-buttons {
+    list-style: none;
+    display: flex;
+    gap: 1px;
+    padding: 0;
+    margin: 0 0 -1px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.tab-buttons li {
+    padding: 12px 25px;
+    cursor: pointer;
+    background-color: var(--light-gray);
+    font-weight: 500;
+    border: 1px solid var(--medium-gray);
+    border-bottom: 1px solid var(--medium-gray);
+    border-radius: 8px 8px 0 0;
+    color: #555;
+}
+
+.tab-buttons li.active {
+    background-color: #fff;
+    border-bottom: 1px solid #fff;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.tab-content {
+    display: none;
+    background: #fff;
+    border: 1px solid var(--medium-gray);
+    border-radius: 0 var(--border-radius) var(--border-radius) var(--border-radius);
+    padding: 25px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.spec-table tr:nth-child(even) {
+    background-color: var(--light-gray);
+}
+
+.spec-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--medium-gray);
+    font-size: 0.95em;
+}
+
+.spec-table td:first-child {
+    width: 30%;
+    font-weight: 500;
+}
+
+@media(max-width: 900px) {
+    .container-product {
+        flex-direction: column;
+    }
+
+    .sticky-box {
+        position: static;
+        top: 0;
+    }
+}

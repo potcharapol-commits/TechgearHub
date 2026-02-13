@@ -1,0 +1,358 @@
+.container-builder {
+    max-width: 1500px;
+    margin: 25px auto;
+    padding: 0 25px;
+}
+
+.container-builder h2.page-title {
+    font-size: 1.8em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--medium-gray);
+    padding-bottom: 10px;
+}
+
+/* Wizard Section */
+.builder-wizard {
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 25px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.wizard-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.wizard-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.wizard-group select,
+.wizard-group input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.btn-suggest-spec {
+    padding: 0 20px;
+    font-size: 1em;
+    font-weight: 600;
+    background: #ffc107;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+    height: 45px;
+}
+
+.btn-suggest-spec:hover {
+    background: #e0a800;
+}
+
+.btn-suggest-spec i {
+    margin-right: 8px;
+}
+
+/* Main Layout */
+.builder-layout {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* Left: Summary Sidebar */
+.build-summary {
+    flex: 1;
+    min-width: 320px;
+    max-width: 380px;
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    position: sticky;
+    top: 120px;
+    /* (ปรับค่านี้ให้สัมพันธ์กับความสูง header) */
+}
+
+.build-summary-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+.build-summary-header h3 {
+    margin: 0;
+    font-size: 1.3em;
+}
+
+.summary-component-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.summary-component-row {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.summary-component-row.active,
+.summary-component-row:hover {
+    background-color: #e7f3ff;
+}
+
+.summary-row-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.summary-row-header i {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    width: 25px;
+    text-align: center;
+}
+
+.summary-row-header h4 {
+    margin: 0;
+    flex-grow: 1;
+    font-size: 1.1em;
+}
+
+.summary-row-header .placeholder {
+    font-size: 0.9em;
+    color: #888;
+    font-style: italic;
+}
+
+.selected-item-details {
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+.selected-item-details img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+.selected-item-details .info {
+    flex-grow: 1;
+    font-size: 0.9em;
+    line-height: 1.3;
+}
+
+.selected-item-details .info p {
+    margin: 0;
+}
+
+.selected-item-details .info .name {
+    font-weight: 500;
+}
+
+.selected-item-details .info .price {
+    font-weight: 600;
+}
+
+.selected-item-details .remove-btn {
+    background: #dc3545;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    flex-shrink: 0;
+    line-height: 24px;
+    text-align: center;
+}
+
+.selected-item-details .remove-btn:hover {
+    background: #c82333;
+}
+
+.summary-component-row.selected .placeholder {
+    display: none;
+}
+
+.summary-component-row.selected .selected-item-details {
+    display: flex;
+}
+
+.build-summary-footer {
+    padding: 20px;
+    border-top: 2px solid var(--medium-gray);
+}
+
+.summary-total-price {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.summary-total-price span:last-child {
+    color: var(--primary-color);
+}
+
+.btn-add-build-to-cart {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-add-build-to-cart:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+#add-to-cart-error {
+    display: none;
+    margin-top: 10px;
+    text-align: center;
+    color: #dc3545;
+    font-size: 0.9em;
+}
+
+/* Right: Component Grid */
+.component-selection-grid {
+    flex: 2.5;
+    min-width: 0;
+}
+
+.component-grid-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 25px;
+}
+
+.component-grid-toolbar h3 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+#component-search-bar {
+    width: 300px;
+}
+
+#component-search-bar input {
+    width: 100%;
+    padding: 10px 15px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#component-grid-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.component-card {
+    background: #fff;
+    border: 1px solid var(--medium-gray);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.component-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.component-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.component-card .name {
+    font-size: 0.95em;
+    height: 3.8em;
+    line-height: 1.3em;
+    overflow: hidden;
+    margin: 0 0 10px 0;
+}
+
+.component-card .price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.btn-select-item {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.btn-select-item:hover {
+    background: var(--secondary-color);
+}
+
+#grid-message {
+    padding: 40px;
+    text-align: center;
+    font-size: 1.2em;
+    color: #888;
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}

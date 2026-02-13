@@ -1,0 +1,162 @@
+/* page-specific/ai_spec.css */
+
+/* ปรับ layout หลักให้เต็มหน้าจอมากขึ้น */
+.ai-chat-container {
+    max-width: 900px;
+    /* ขยายความกว้างสูงสุด */
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    height: 85vh;
+    /* ทำให้ container สูงเกือบเต็มจอ */
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+    overflow: hidden;
+    /* ซ่อนส่วนที่ล้น */
+}
+
+.chat-header {
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    background: #f9f9f9;
+    text-align: center;
+}
+
+.chat-header h3 {
+    margin: 0;
+    color: #333;
+}
+
+.chat-header p {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* 1. หน้าต่างแชท */
+.chat-window {
+    flex-grow: 1;
+    /* ทำให้หน้าต่างแชทขยายเต็มพื้นที่ที่เหลือ */
+    overflow-y: auto;
+    /* มี scrollbar เมื่อข้อความล้น */
+    padding: 20px;
+    background-color: #fcfcfc;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. รูปแบบข้อความ (Message Bubbles) */
+.message {
+    max-width: 75%;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 18px;
+    word-wrap: break-word;
+    /* ตัดคำขึ้นบรรทัดใหม่ */
+}
+
+.message p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ข้อความผู้ใช้ (ขวา) */
+.user-message {
+    align-self: flex-end;
+    background-color: #007bff;
+    /* สีฟ้า */
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+/* ข้อความ AI (ซ้าย) */
+.ai-message {
+    align-self: flex-start;
+    background-color: #e9e9eb;
+    /* สีเทาอ่อน */
+    color: #333;
+    border-bottom-left-radius: 5px;
+}
+
+/* สถานะกำลังพิมพ์... */
+.ai-typing-message p {
+    font-style: italic;
+    color: #888;
+}
+
+/* รูปภาพที่อัปโหลด */
+.chat-image-preview {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* 3. พื้นที่ Input */
+.chat-input-area {
+    display: flex;
+    align-items: flex-end;
+    /* ให้ปุ่มอยู่ล่างสุดเมื่อ textarea ขยาย */
+    padding: 15px;
+    border-top: 1px solid #e0e0e0;
+    background: #f9f9f9;
+}
+
+/* ช่องพิมพ์ */
+#chat-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    resize: none;
+    /* ไม่ให้ผู้ใช้ย่อขยายเอง */
+    min-height: 42px;
+    /* ความสูงเริ่มต้น (1 บรรทัด) */
+    max-height: 150px;
+    /* ความสูงสูงสุด (กันสูงเกินไป) */
+    overflow-y: auto;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0 10px;
+}
+
+/* ปุ่มทั่วไป */
+.chat-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    /* ปุ่มกลม */
+    background-color: #007bff;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.chat-btn:hover {
+    background-color: #0056b3;
+}
+
+/* ปุ่มอัปโหลด (ปรับสีให้ต่าง) */
+#upload-btn {
+    background-color: #6c757d;
+    font-size: 1.2rem;
+    /* ปรับขนาดไอคอน */
+}
+
+#upload-btn:hover {
+    background-color: #5a6268;
+}
+
+/* ปุ่มส่ง (ปรับ line-height) */
+#send-btn {
+    line-height: 42px;
+    /* จัดกลางไอคอน */
+}

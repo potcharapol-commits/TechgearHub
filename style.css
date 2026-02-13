@@ -1,0 +1,784 @@
+/* :root, body, และ Styles ทั่วไป */
+:root {
+    --primary-color: #007bff;
+    --light-gray: #f8f9fa;
+    --medium-gray: #e9ecef;
+    --text-color: #343a40;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f9fafc;
+    color: #333;
+}
+
+/* ===== Header ===== */
+header {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1010;
+}
+
+.top-bar {
+    background: #007bff;
+    color: #fff;
+    padding: 6px 15px;
+    font-size: 0.85em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+}
+
+.logo h1 {
+    font-size: 1.8em;
+    margin: 0;
+    color: #222;
+    font-weight: 600;
+}
+
+.logo .hub {
+    color: #007bff;
+}
+
+.search-bar {
+    position: relative;
+    width: 380px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px 40px 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    font-size: 1em;
+    outline: none;
+    transition: 0.2s;
+    box-sizing: border-box;
+}
+
+.search-bar input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.search-bar i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.user-icons {
+    font-size: 1.4em;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.user-icons i,
+.user-icons div,
+.user-icons a {
+    margin-left: 15px;
+    cursor: pointer;
+    color: #444;
+    transition: 0.2s;
+}
+
+.user-icons i:hover,
+.user-icons div:hover,
+.user-icons a:hover {
+    color: #007bff;
+    transform: scale(1.1);
+}
+
+/* ===== Navbar ===== */
+.main-nav {
+    background: #fdfdfd;
+    border-top: 1px solid #eee;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 15px;
+    display: flex;
+}
+
+.main-nav ul li a {
+    display: block;
+    padding: 14px 20px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.main-nav ul li a:hover,
+.main-nav ul li a.active {
+    color: #007bff;
+    background: #f0f6ff;
+    border-radius: 5px;
+}
+
+/* ===== Login Modal ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: #fff;
+    margin: 8% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 380px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 1.4em;
+    cursor: pointer;
+    color: #777;
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.2s;
+    box-sizing: border-box;
+}
+
+.modal-content input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.2);
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-content button:hover {
+    background: #0056b3;
+}
+
+.modal-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+.modal-footer a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.modal-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Cart Modal ===== */
+
+/* ===== Cart Modal (ปรับปรุงใหม่: เน้นความเป็นระเบียบ) ===== */
+.cart-modal {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 480px;
+    /* ✅ (ปรับ) ใช้ความกว้าง 380px เพื่อความกระชับ */
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1001;
+    animation: fadeIn 0.2s ease;
+    /* (แก้ไขปัญหาการเด้ง: ต้องมีเพื่อแยก Pop-up ออกจาก Transform ของไอคอนแม่) */
+    transform: none !important;
+}
+
+.cart-modal-content {
+    padding: 15px;
+    /* ลด Padding */
+}
+
+.cart-modal-content h3 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--medium-gray);
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+#cart-modal-items {
+    max-height: 400px;
+    /* ✅ (ปรับ) ใช้ความสูง 400px */
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* องค์ประกอบรายการสินค้าแต่ละชิ้น */
+.cart-modal-item {
+    display: flex;
+    align-items: flex-start;
+    /* จัดชิดด้านบน */
+    margin-bottom: 15px;
+    position: relative;
+    gap: 10px;
+}
+
+.cart-modal-item img {
+    width: 60px;
+    /* ✅ (ปรับ) ใช้ขนาด 60px */
+    height: 60px;
+    object-fit: contain;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+/* คอนเทนเนอร์หลักของข้อความ (ใช้ Flex 2 คอลัมน์) */
+.cart-modal-item-info {
+    flex-grow: 1;
+    font-size: 0.7em;
+    line-height: 1.3;
+    margin-right: 0;
+
+    /* ✅ (ใหม่) ใช้ Flex เพื่อจัดเรียงชื่อ+จำนวน (ซ้าย) กับ ราคา+ปุ่มลบ (ขวา) */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* องค์ประกอบซ้าย: ชื่อสินค้า + จำนวน */
+.cart-item-left {
+    flex-basis: 70%;
+    line-height: 1.2;
+}
+
+/* ชื่อสินค้า (เพื่อป้องกันการล้น) */
+.cart-modal-item-info p {
+    margin: 0;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    /* ✅ ให้แสดงได้สูงสุด 3 บรรทัด */
+    -webkit-box-orient: vertical;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+/* องค์ประกอบขวา: ราคา + ปุ่มลบ */
+.cart-item-right {
+    flex-basis: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    /* จัดชิดขวา */
+    flex-shrink: 0;
+    margin-top: 2px;
+    /* จัดให้ราคาอยู่ตรงกลางเมื่อเทียบกับชื่อสินค้า 2-3 บรรทัด */
+}
+
+.cart-modal-item-price {
+    font-weight: 700;
+    font-size: 0.7em;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    text-align: right;
+}
+
+.cart-modal-remove-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    /* ✅ (ปรับ) เพิ่มขนาดปุ่ม */
+    height: 20px;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0.9;
+    /* (รักษา transform: none; ที่นี่) */
+    transition: opacity 0.2s;
+}
+
+.cart-modal-remove-btn:hover {
+    opacity: 1;
+    /* (รักษา transform: none; ที่นี่) */
+}
+
+/* ส่วน Footer */
+.cart-modal-footer {
+    border-top: 1px solid var(--medium-gray);
+    padding: 15px;
+    text-align: center;
+}
+
+.cart-modal-footer strong {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.btn-view-cart {
+    display: block;
+    padding: 10px;
+    background: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.btn-view-cart:hover {
+    background: #0056b3;
+}
+
+.cart-empty-msg {
+    text-align: center;
+    color: #777;
+    padding: 20px 0;
+}
+
+/* ===== Layout (Sidebar + Content) ===== */
+/* (มาจาก Aboutme.php, products.php, etc.) */
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+.sidebar {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    width: 280px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: #444;
+    border-bottom: 2px solid var(--medium-gray);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 25px;
+}
+
+.sidebar ul li {
+    margin-bottom: 12px;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #444;
+    font-size: 0.95em;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a i {
+    margin-right: 10px;
+    color: #999;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background: #f0f4ff;
+    color: #007bff;
+    font-weight: 500;
+}
+
+.sidebar ul li a.active i {
+    color: #007bff;
+}
+
+.content {
+    flex: 1;
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+    /* ป้องกัน content ยืด */
+}
+
+.content h2 {
+    font-size: 1.5em;
+    color: #007bff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.content h2 i {
+    margin-right: 10px;
+}
+
+.content p {
+    font-size: 0.95em;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* ===== Footer ===== */
+footer {
+    margin-top: 60px;
+    background: #222;
+    color: #ddd;
+    padding: 40px 20px 20px;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.footer-box h4 {
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.footer-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-box ul li {
+    margin-bottom: 10px;
+}
+
+.footer-box ul li a {
+    color: #ddd;
+    text-decoration: none;
+}
+
+.footer-box ul li a:hover {
+    color: #007bff;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    border-top: 1px solid #444;
+    padding-top: 15px;
+}
+
+/* ===== Order & Checkout Pages (NEW) ===== */
+.order-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.order-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.order-col-full {
+    grid-column: 1 / -1;
+    /* Spans full width */
+}
+
+/* Make grid single-column on mobile */
+@media (max-width: 768px) {
+    .order-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Card Styles (ใช้ตัวแปรจาก :root) --- */
+.card {
+    background: #fff;
+    border: 1px solid var(--medium-gray);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.card-header {
+    padding: 16px 24px;
+    background-color: var(--light-gray);
+    border-bottom: 1px solid var(--medium-gray);
+    font-weight: 600;
+    font-size: 1.15em;
+    color: var(--text-color);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.card-body {
+    padding: 24px;
+    line-height: 1.7;
+    color: var(--text-color);
+}
+
+.card-body p {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.card-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- Alert Styles --- */
+.alert {
+    padding: 24px;
+    border-radius: var(--border-radius);
+    border: 1px solid transparent;
+    box-shadow: var(--box-shadow);
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-success .alert-heading {
+    color: inherit;
+    font-size: 1.6em;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.alert-success hr {
+    border-top: 1px solid rgba(21, 87, 36, 0.2);
+}
+
+/* --- Table Styles (for view_order.php) --- */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    min-width: 600px;
+    /* Ensure table looks good on mobile scroll */
+    border-collapse: collapse;
+    color: var(--text-color);
+}
+
+.table th,
+.table td {
+    padding: 16px;
+    vertical-align: middle;
+    text-align: left;
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+.table thead th {
+    border-bottom-width: 2px;
+    font-weight: 600;
+    color: #000;
+    background-color: var(--light-gray);
+}
+
+/* Remove top border from card-body's table */
+.card-body.p-0 .table tr:first-child th,
+.card-body.p-0 .table tr:first-child td {
+    border-top: 0;
+}
+
+.table tfoot td,
+.table tfoot th {
+    font-weight: 700;
+    font-size: 1.1em;
+    background-color: var(--light-gray);
+}
+
+/* --- Order Item List Styling --- */
+.order-item-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.order-item-info img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border: 1px solid var(--medium-gray);
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.order-item-info a {
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.order-item-info a:hover {
+    color: var(--primary-color);
+}
+
+/* --- Button Styles (ใช้สไตล์จาก .modal-content button) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--primary-color);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+.btn-outline-secondary {
+    background: transparent;
+    border: 1px solid #6c757d;
+    color: #6c757d;
+}
+
+.btn-outline-secondary:hover {
+    background: #6c757d;
+    color: #fff;
+}
+
+.btn-sm {
+    padding: 8px 14px;
+    font-size: 0.9em;
+}
+
+/* --- Helper Classes --- */
+.text-center {
+    text-align: center !important;
+}
+
+.text-end {
+    text-align: right !important;
+}
+
+.mt-4 {
+    margin-top: 1.5rem !important;
+}
+
+.mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+.p-0 {
+    padding: 0 !important;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+}
+
+.h5 {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.badge {
+    display: inline-block;
+    padding: .35em .65em;
+    font-size: .75em;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: .25rem;
+}
+
+.bg-warning {
+    background-color: #ffc107 !important;
+}
+
+.text-dark {
+    color: #212529 !important;
+}
+
+/* 🛒 ปิดเอฟเฟกต์ขยายเมื่อ hover เฉพาะใน popup ตะกร้า */
+.cart-modal *:hover {
+    transform: none !important;
+}
